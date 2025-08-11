@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OYUNCU AGA - Ultimate Gaming Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #00ffff;
+            --secondary-color: #ff00ff;
+            --accent-color: #ffff00;
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+        }
+
+        body {
+            background: radial-gradient(ellipse at center, var(--bg-primary) 0%, #000000 70%);
+            background-attachment: fixed;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s ease;
+            <img src="images/foto.png" alt="Açıklama">
+
+        }
+
+        /* Xbox Tema Sistemi */
+        .theme-xbox {
+            --primary-color: #107c10;
+            --secondary-color: #00bcf2;
+            --accent-color: #ffb900;
+            --bg-primary: #0e1e0e;
+            --bg-secondary: #1a2e1a;
+        }
+
+        .theme-playstation {
+            --primary-color: #0070d1;
+            --secondary-color: #ffffff;
+            --accent-color: #ff6b35;
+            --bg-primary: #0a0a2e;
+            --bg-secondary: #1a1a3e;
+        }
+
+        .theme-nintendo {
+            --primary-color: #e60012;
+            --secondary-color: #0066cc;
+            --accent-color: #ffcc00;
+            --bg-primary: #2e0a0a;
+            --bg-secondary: #3e1a1a;
+        }
+
+        .theme-steam {
+            --primary-color: #1b2838;
+            --secondary-color: #66c0f4;
+            --accent-color: #c7d5e0;
+            --bg-primary: #171a21;
+            --bg-secondary: #2a475e;
+        }
+
+        .cyber-border {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color), var(--primary-color));
+            background-size: 400% 400%;
+            animation: cyberGlow 4s ease infinite;
+            padding: 3px;
+            border-radius: 15px;
+        }
+
+        .cyber-text {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            background-size: 400% 400%;
+            animation: cyberGlow 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Orbitron', monospace;
+        }
+
+        @keyframes cyberGlow {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        /* Xbox Tarzı Kartlar */
+        .xbox-card {
+            background: linear-gradient(135deg, rgba(16, 124, 16, 0.2), rgba(0, 188, 242, 0.2));
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .xbox-card:hover {
+            transform: translateY(-15px) scale(1.08);
+            box-shadow: 0 25px 50px var(--primary-color);
+            border-color: var(--accent-color);
+        }
+
+        .xbox-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .xbox-card:hover::before {
+            animation: shine 0.5s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        /* Gelişmiş Parçacık Sistemi */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 8s linear infinite;
+        }
+
+        .particle.small { width: 3px; height: 3px; }
+        .particle.medium { width: 6px; height: 6px; }
+        .particle.large { width: 10px; height: 10px; }
+
+        .particle.primary { background: var(--primary-color); box-shadow: 0 0 10px var(--primary-color); }
+        .particle.secondary { background: var(--secondary-color); box-shadow: 0 0 10px var(--secondary-color); }
+        .particle.accent { background: var(--accent-color); box-shadow: 0 0 10px var(--accent-color); }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg) scale(0); opacity: 0; }
+        }
+
+        /* Gelişmiş Modal Sistemi */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            border: 3px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 50px var(--primary-color);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* AI Chat Gelişmiş Tasarım */
+        .ai-chat-container {
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            border: 3px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 0 30px var(--primary-color);
+        }
+
+        .ai-message {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: black;
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin: 10px 0;
+            animation: messageSlideIn 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, var(--accent-color), #ffa500);
+            color: black;
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin: 10px 0;
+            margin-left: auto;
+            max-width: 80%;
+            animation: messageSlideIn 0.3s ease;
+        }
+
+        @keyframes messageSlideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gelişmiş Efektler */
+        .glow-effect {
+            box-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color), 0 0 60px var(--primary-color);
+            animation: glowPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { box-shadow: 0 0 20px var(--primary-color); }
+            to { box-shadow: 0 0 40px var(--primary-color), 0 0 60px var(--primary-color); }
+        }
+
+        .shake-effect {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .bounce-effect {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes performanceAlert {
+            0% { transform: scaleY(1); filter: brightness(1); }
+            100% { transform: scaleY(1.1); filter: brightness(1.3); }
+        }
+
+        @keyframes fpsBoost {
+            0% { transform: scaleX(1); filter: hue-rotate(0deg); }
+            100% { transform: scaleX(1.02); filter: hue-rotate(10deg); }
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--secondary-color), var(--accent-color));
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .modal-content { padding: 20px; margin: 10px; }
+            .ai-chat-container { padding: 15px; }
+        }
+
+        /* Özel Buton Stilleri */
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: black;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: black;
+            padding: 15px 25px;
+            border-radius: 15px;
+            z-index: 6000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Bildirim Container -->
+    <div id="notification-container"></div>
+
+    <!-- Parçacık Efektleri -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Kayıt/Giriş Modalı -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold cyber-text mb-6 text-center">🎮 OYUNCU AGA'ya Hoş Geldin!</h3>
+            <div id="auth-form">
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">📧 Gmail Adresi</label>
+                    <input type="email" id="email-input" placeholder="ornek@gmail.com" class="w-full p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">🔒 Şifre</label>
+                    <input type="password" id="password-input" placeholder="Güçlü şifre girin" class="w-full p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">🎮 Oyuncu Adı</label>
+                    <input type="text" id="username-input" placeholder="Oyuncu adınız" class="w-full p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="register()" class="btn-primary flex-1">📝 Kayıt Ol</button>
+                    <button onclick="login()" class="btn-primary flex-1">🚀 Giriş Yap</button>
+                </div>
+                <div class="mt-4 text-center text-sm text-gray-400">
+                    Kayıt olarak <a href="#" class="text-cyan-400">Kullanım Şartları</a>'nı kabul etmiş olursunuz.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ayarlar Modalı -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold cyber-text mb-6">⚙️ AYARLAR</h3>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="text-xl font-bold text-cyan-400 mb-3">🎨 Tema Seçimi</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="changeTheme('default')" class="btn-primary">🌈 Varsayılan</button>
+                        <button onclick="changeTheme('xbox')" class="btn-primary">🎮 Xbox</button>
+                        <button onclick="changeTheme('playstation')" class="btn-primary">🎯 PlayStation</button>
+                        <button onclick="changeTheme('nintendo')" class="btn-primary">🍄 Nintendo</button>
+                        <button onclick="changeTheme('steam')" class="btn-primary">🚂 Steam</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-yellow-400 mb-3">🔊 Ses Ayarları</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span>Efekt Sesleri</span>
+                            <input type="range" id="effects-volume" min="0" max="100" value="50" class="w-32">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>AI Konuşma</span>
+                            <button onclick="toggleAISpeech()" id="ai-speech-toggle" class="btn-primary">🔊 Açık</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-purple-400 mb-3">⚡ Performans</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span>Parçacık Efektleri</span>
+                            <button onclick="toggleParticles()" id="particles-toggle" class="btn-primary">✨ Açık</button>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Animasyonlar</span>
+                            <button onclick="toggleAnimations()" id="animations-toggle" class="btn-primary">🎬 Açık</button>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Performans Efektleri</span>
+                            <button onclick="togglePerformanceEffects()" id="performance-effects-toggle" class="btn-primary">✨ Efektli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="closeSettings()" class="mt-6 bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-bold">Kapat</button>
+        </div>
+    </div>
+
+    <!-- Veritabanı Modalı -->
+    <div id="database-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold cyber-text mb-6">🗄️ VERİTABANI YÖNETİCİSİ</h3>
+            <div class="space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="exportData()" class="btn-primary">📤 Verileri Dışa Aktar</button>
+                    <button onclick="importData()" class="btn-primary">📥 Verileri İçe Aktar</button>
+                    <button onclick="backupData()" class="btn-primary">💾 Yedek Oluştur</button>
+                    <button onclick="clearData()" class="btn-primary bg-red-600">🗑️ Tümünü Sil</button>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-green-400 mb-3">📊 Veritabanı İstatistikleri</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="bg-gray-800 p-3 rounded">
+                            <div class="text-cyan-400">Toplam Oyun</div>
+                            <div id="db-games-count" class="text-2xl font-bold">0</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded">
+                            <div class="text-yellow-400">Açılan Başarım</div>
+                            <div id="db-achievements-count" class="text-2xl font-bold">0</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded">
+                            <div class="text-purple-400">Toplam Puan</div>
+                            <div id="db-total-points" class="text-2xl font-bold">0</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded">
+                            <div class="text-red-400">Oyun Saati</div>
+                            <div id="db-playtime" class="text-2xl font-bold">0h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="closeDatabase()" class="mt-6 bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-bold">Kapat</button>
+        </div>
+    </div>
+
+    <!-- Arkadaş Sistemi Modalı -->
+    <div id="friends-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold cyber-text mb-6">👥 ARKADAŞ SİSTEMİ</h3>
+
+            <!-- Oyuncu Arama -->
+            <div class="mb-6">
+                <h4 class="text-xl font-bold text-cyan-400 mb-3">🔍 Oyuncu Ara</h4>
+                <div class="flex space-x-3 mb-4">
+                    <input type="text" id="player-search-input" placeholder="Oyuncu adı ara..." class="flex-1 p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                    <button onclick="searchPlayers()" class="btn-primary">🔍 ARA</button>
+                </div>
+                <div id="search-results" class="space-y-2 max-h-40 overflow-y-auto"></div>
+            </div>
+
+            <!-- Arkadaş İstekleri -->
+            <div class="mb-6">
+                <h4 class="text-xl font-bold text-yellow-400 mb-3">📬 Arkadaş İstekleri (<span id="friend-requests-count">0</span>)</h4>
+                <div id="friend-requests-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+            </div>
+
+            <!-- Arkadaş Listesi -->
+            <div class="mb-6">
+                <h4 class="text-xl font-bold text-green-400 mb-3">👥 Arkadaşlarım (<span id="friends-count">0</span>)</h4>
+                <div id="friends-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+
+            <!-- Çevrimiçi Oyuncular -->
+            <div class="mb-6">
+                <h4 class="text-xl font-bold text-purple-400 mb-3">🌐 Çevrimiçi Oyuncular (<span id="online-count">0</span>)</h4>
+                <div id="online-players-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+            </div>
+
+            <button onclick="closeFriends()" class="mt-6 bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-bold">Kapat</button>
+        </div>
+    </div>
+
+    <!-- Profil Düzenleme Modalı -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold cyber-text mb-6">👤 PROFİL DÜZENLEMESİ</h3>
+
+            <div class="space-y-6">
+                <div class="text-center">
+                    <div id="current-profile-photo" class="text-8xl mb-4">🎮</div>
+                    <h4 class="text-xl font-bold text-cyan-400 mb-3">📸 Profil Fotoğrafı</h4>
+                    <div class="grid grid-cols-6 gap-3 mb-4">
+                        <button onclick="changeProfilePhoto('🎮')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🎮</button>
+                        <button onclick="changeProfilePhoto('👨‍💻')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">👨‍💻</button>
+                        <button onclick="changeProfilePhoto('🚀')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🚀</button>
+                        <button onclick="changeProfilePhoto('⚡')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">⚡</button>
+                        <button onclick="changeProfilePhoto('🔥')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🔥</button>
+                        <button onclick="changeProfilePhoto('💎')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">💎</button>
+                        <button onclick="changeProfilePhoto('🎯')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🎯</button>
+                        <button onclick="changeProfilePhoto('🏆')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🏆</button>
+                        <button onclick="changeProfilePhoto('⭐')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">⭐</button>
+                        <button onclick="changeProfilePhoto('🌟')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🌟</button>
+                        <button onclick="changeProfilePhoto('🎪')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🎪</button>
+                        <button onclick="changeProfilePhoto('🎨')" class="text-4xl p-3 bg-gray-800 rounded hover:bg-gray-700">🎨</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-yellow-400 mb-3">📝 Profil Bilgileri</h4>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Oyuncu Adı</label>
+                            <input type="text" id="edit-username" class="w-full p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Durum Mesajı</label>
+                            <input type="text" id="edit-status" placeholder="Oyun oynuyor..." class="w-full p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex space-x-4 mt-6">
+                <button onclick="saveProfile()" class="btn-primary flex-1">💾 Kaydet</button>
+                <button onclick="closeProfile()" class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-bold">❌ İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-gray-900 p-4 border-b border-cyan-500">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <h1 class="text-4xl font-bold cyber-text">🎮 OYUNCU AGA</h1>
+                <span class="text-green-400 text-sm">● Online</span>
+                <span id="user-welcome" class="text-cyan-400 text-sm"></span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div id="clock" class="text-cyan-400 text-lg font-mono"></div>
+                <button onclick="showFriends()" class="btn-primary">👥 Arkadaşlar</button>
+                <button onclick="showSettings()" class="btn-primary">⚙️ Ayarlar</button>
+                <button onclick="showDatabase()" class="btn-primary">🗄️ Veritabanı</button>
+                <button onclick="logout()" class="btn-primary bg-red-600">🚪 Çıkış</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto p-4">
+        <!-- Üst Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <!-- Google Arama -->
+            <div class="cyber-border">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-bold text-blue-400 mb-3">🔍 GOOGLE ARAMA</h3>
+                    <div class="flex space-x-3">
+                        <input type="text" id="search-input" placeholder="Google'da ara..." class="flex-1 p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                        <button onclick="googleSearch()" class="btn-primary">🔍 ARA</button>
+                    </div>
+                    <div class="mt-3 text-xs text-gray-400">
+                        Oyun rehberleri, incelemeler ve daha fazlası için Google'da arama yapın!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hızlı Erişim -->
+            <div class="cyber-border">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-bold text-green-400 mb-3">🚀 HIZLI ERİŞİM</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openSteam()" class="btn-primary text-sm">🚂 Steam</button>
+                        <button onclick="openEpic()" class="btn-primary text-sm">🎮 Epic</button>
+                        <button onclick="openTwitch()" class="btn-primary text-sm">📺 Twitch</button>
+                        <button onclick="openYoutube()" class="btn-primary text-sm">📹 YouTube</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oyuncu Profili -->
+            <div class="cyber-border">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-yellow-400">👤 PROFİL</h3>
+                        <button onclick="showProfile()" class="text-xs bg-blue-600 hover:bg-blue-700 px-2 py-1 rounded">✏️ Düzenle</button>
+                    </div>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div id="header-profile-photo" class="text-3xl">🎮</div>
+                        <div>
+                            <div id="header-username" class="font-bold text-white">Oyuncu</div>
+                            <div id="header-status" class="text-xs text-gray-400">Çevrimiçi</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Rütbe:</span>
+                            <span id="player-rank" class="text-yellow-400 font-bold">Çaylak</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Puan:</span>
+                            <span id="player-points" class="text-green-400">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Oyun:</span>
+                            <span id="game-count" class="text-cyan-400">0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Arkadaş:</span>
+                            <span id="friends-count-header" class="text-purple-400">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orta Panel - Oyun Yönetimi -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Oyun Ekleme -->
+            <div class="cyber-border">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4">🎮 Oyun Yöneticisi</h2>
+                    <div class="flex space-x-3 mb-4">
+                        <input type="text" id="gameInput" placeholder="Oyun adı..." class="flex-1 p-3 bg-gray-800 rounded border border-gray-600 text-white">
+                        <button onclick="addGame()" class="btn-primary">EKLE</button>
+                    </div>
+
+                    <div id="dropZone" class="border-2 border-dashed border-cyan-500 p-4 rounded text-center cursor-pointer hover:bg-gray-800" onclick="document.getElementById('fileInput').click()">
+                        <div class="text-2xl mb-2">📁</div>
+                        <div class="text-sm">Oyun Dosyalarını Sürükle veya Tıkla</div>
+                        <div class="text-xs text-gray-400 mt-1">(.exe, .lnk, .msi, .bat - Çoklu seçim desteklenir)</div>
+                    </div>
+                    <input type="file" id="fileInput" accept=".exe,.lnk,.msi,.bat" multiple style="display: none;" onchange="handleFileSelect(event)">
+                </div>
+            </div>
+
+            <!-- Performans -->
+            <div class="cyber-border">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-bold text-blue-400 mb-3">📊 SİSTEM PERFORMANSI</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>CPU</span>
+                                <span id="cpu-usage">45%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-green-400 to-blue-500 h-2 rounded-full" id="cpu-bar" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>RAM</span>
+                                <span id="ram-usage">62%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-yellow-400 to-red-500 h-2 rounded-full" id="ram-bar" style="width: 62%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>FPS</span>
+                                <span id="fps-counter">144</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-400 to-pink-500 h-2 rounded-full" id="fps-bar" style="width: 96%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oyun Listesi -->
+        <div class="cyber-border mb-6">
+            <div class="bg-gray-900 p-4 rounded-lg">
+                <h2 class="text-xl font-bold text-cyan-400 mb-4">🎮 Oyun Kütüphanesi</h2>
+                <div id="gameList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Oyunlar buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt Panel - Gelişmiş AI Chat -->
+        <div class="ai-chat-container">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold cyber-text">🤖 SÜPER AKILLI AI ASISTAN</h2>
+                <div class="flex space-x-2">
+                    <button onclick="clearChat()" class="btn-primary text-sm">🗑️ Temizle</button>
+                    <button onclick="toggleAISpeech()" id="speech-toggle" class="btn-primary text-sm">🔊 Konuş</button>
+                </div>
+            </div>
+
+            <div id="chatMessages" class="h-80 overflow-y-auto bg-gray-800 p-4 rounded-lg mb-4 space-y-3">
+                <div class="ai-message">
+                    <div class="flex items-start space-x-3">
+                        <div class="text-2xl">🤖</div>
+                        <div>
+                            <div class="font-bold mb-1">AI Süper Asistan</div>
+                            <div>Merhaba dostum! Ben senin süper akıllı AI asistanınım! 🚀 Oyun önerileri, başarım takibi, sistem yönetimi ve daha fazlası için buradayım bilader! Ne yapmak istiyorsun? 🎮✨</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex space-x-3">
+                <input type="text" id="chatInput" placeholder="AI ile konuş... (örn: 'oyun öner', 'başarımlarım', 'sistem durumu')" class="flex-1 p-4 bg-gray-800 rounded-lg border border-gray-600 text-white text-lg">
+                <button onclick="sendMessage()" class="btn-primary px-8">Gönder</button>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+                <button onclick="quickAI('oyun öner')" class="btn-primary text-sm">🎮 Oyun Öner</button>
+                <button onclick="quickAI('başarımlarım')" class="btn-primary text-sm">🏆 Başarımlarım</button>
+                <button onclick="quickAI('sistem durumu')" class="btn-primary text-sm">📊 Sistem Durumu</button>
+                <button onclick="quickAI('tema değiştir')" class="btn-primary text-sm">🎨 Tema Değiştir</button>
+                <button onclick="quickAI('yardım')" class="btn-primary text-sm">❓ Yardım</button>
+            </div>
+        </div>
+
+        <!-- Alt Panel - Gelişmiş Başarım İlerleme Sistemi -->
+        <div class="cyber-border mt-6" style="position: relative; z-index: 100;">
+            <div class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-8 rounded-lg border-2 border-cyan-500" style="box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-bold cyber-text flex items-center">
+                        🏆 BAŞARIM SİSTEMİ
+                        <span class="ml-3 text-lg bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-3 py-1 rounded-full">LEVEL UP!</span>
+                    </h2>
+                    <div class="text-right">
+                        <div class="text-2xl text-yellow-400 font-bold">
+                            <span id="achievement-progress-text">0/12 Başarım</span>
+                        </div>
+                        <div class="text-sm text-gray-400">Açıldı</div>
+                    </div>
+                </div>
+
+                <!-- Gelişmiş İlerleme Barı -->
+                <div class="relative mb-8">
+                    <div class="w-full bg-gradient-to-r from-gray-800 to-gray-700 rounded-full h-8 border-3 border-gray-600 overflow-hidden" style="box-shadow: inset 0 4px 8px rgba(0,0,0,0.6);">
+                        <div id="achievement-progress-bar" class="bg-gradient-to-r from-cyan-400 via-blue-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-2000 ease-out relative overflow-hidden" style="width: 0%; box-shadow: 0 0 25px rgba(0, 255, 255, 0.8), inset 0 2px 4px rgba(255,255,255,0.3);">
+                            <!-- Parlak efekt -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-pulse"></div>
+                            <!-- Hareket eden ışık -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-60" style="animation: shine 3s linear infinite;"></div>
+                            <!-- Üst parlama -->
+                            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-transparent via-white to-transparent opacity-50 rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- İlerleme yüzdesi -->
+                    <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black px-3 py-1 rounded-full border border-cyan-400">
+                        <span id="achievement-percentage" class="text-cyan-400 font-bold text-sm">0%</span>
+                    </div>
+                </div>
+
+                <!-- Başarım İkonları Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 mb-8">
+                    <div id="achievement-icons" class="contents">
+                        <!-- Başarım ikonları buraya eklenecek -->
+                    </div>
+                </div>
+
+                <!-- Alt Bilgi Paneli -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center bg-gradient-to-br from-yellow-600 to-orange-600 p-6 rounded-xl border-2 border-yellow-400" style="box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);">
+                        <div class="text-4xl font-bold text-black mb-2" id="total-achievement-points">0</div>
+                        <div class="text-sm text-black font-bold">TOPLAM PUAN</div>
+                        <div class="text-xs text-black opacity-75 mt-1">Başarım Puanları</div>
+                    </div>
+
+                    <div class="text-center bg-gradient-to-br from-cyan-600 to-blue-600 p-6 rounded-xl border-2 border-cyan-400" style="box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);">
+                        <div class="text-4xl font-bold text-black mb-2" id="current-rank-display">ÇAYLAK</div>
+                        <div class="text-sm text-black font-bold">RÜTBE</div>
+                        <div class="text-xs text-black opacity-75 mt-1">Mevcut Seviye</div>
+                    </div>
+
+                    <div class="text-center bg-gradient-to-br from-purple-600 to-pink-600 p-6 rounded-xl border-2 border-purple-400" style="box-shadow: 0 0 20px rgba(128, 0, 128, 0.4);">
+                        <div class="text-lg font-bold text-black mb-2" id="next-achievement-hint">İlk oyununu ekle!</div>
+                        <div class="text-sm text-black font-bold">SONRAKİ HEDEF</div>
+                        <div class="text-xs text-black opacity-75 mt-1">Başarım İpucu</div>
+                    </div>
+                </div>
+
+                <!-- Başarım Kategorileri -->
+                <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600 text-center">
+                        <div class="text-2xl mb-2">🎯</div>
+                        <div class="text-sm text-cyan-400 font-bold">BAŞLANGIÇ</div>
+                        <div class="text-xs text-gray-400" id="category-baslangic">0/2</div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600 text-center">
+                        <div class="text-2xl mb-2">⚔️</div>
+                        <div class="text-sm text-red-400 font-bold">SAVAŞ</div>
+                        <div class="text-xs text-gray-400" id="category-savas">0/2</div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600 text-center">
+                        <div class="text-2xl mb-2">👑</div>
+                        <div class="text-sm text-yellow-400 font-bold">ZAFER</div>
+                        <div class="text-xs text-gray-400" id="category-zafer">0/2</div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-600 text-center">
+                        <div class="text-2xl mb-2">⏰</div>
+                        <div class="text-sm text-green-400 font-bold">ZAMAN</div>
+                        <div class="text-xs text-gray-400" id="category-zaman">0/2</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gelişmiş Veritabanı Sistemi
+        class SuperGameDatabase {
+            constructor() {
+                this.games = JSON.parse(localStorage.getItem('oyuncu_aga_games') || '[]');
+                this.achievements = JSON.parse(localStorage.getItem('oyuncu_aga_achievements') || '[]');
+                this.playerStats = JSON.parse(localStorage.getItem('oyuncu_aga_player_stats') || '{ "totalPoints": 0, "totalPlaytime": 0, "gamesPlayed": 0, "kills": 0, "deaths": 0, "wins": 0, "losses": 0, "aiMessages": 0 }');
+                this.userProfile = JSON.parse(localStorage.getItem('oyuncu_aga_user') || '{}');
+                this.settings = JSON.parse(localStorage.getItem('oyuncu_aga_settings') || '{ "theme": "default", "particles": true, "animations": true, "aiSpeech": false }');
+                this.friends = JSON.parse(localStorage.getItem('oyuncu_aga_friends') || '[]');
+                this.friendRequests = JSON.parse(localStorage.getItem('oyuncu_aga_friend_requests') || '[]');
+                this.onlineUsers = JSON.parse(localStorage.getItem('oyuncu_aga_online_users') || '[]');
+                this.initializeAchievements();
+                this.updateOnlineStatus();
+            }
+
+            initializeAchievements() {
+                if (this.achievements.length === 0) {
+                    this.achievements = [
+                        { id: 1, name: "İlk Adım", description: "İlk oyununu ekle", points: 10, unlocked: false, progress: 0, maxProgress: 1, category: "başlangıç" },
+                        { id: 2, name: "Koleksiyoncu", description: "10 oyun ekle", points: 50, unlocked: false, progress: 0, maxProgress: 10, category: "koleksiyon" },
+                        { id: 3, name: "Zaman Geçiren", description: "5 saat oyun oyna", points: 25, unlocked: false, progress: 0, maxProgress: 300, category: "zaman" },
+                        { id: 4, name: "Maraton Oyuncusu", description: "24 saat oyun oyna", points: 100, unlocked: false, progress: 0, maxProgress: 1440, category: "zaman" },
+                        { id: 5, name: "Katil Makine", description: "500 kill yap", points: 75, unlocked: false, progress: 0, maxProgress: 500, category: "savaş" },
+                        { id: 6, name: "Efsane Savaşçı", description: "1000 kill yap", points: 150, unlocked: false, progress: 0, maxProgress: 1000, category: "savaş" },
+                        { id: 7, name: "Kazanan", description: "25 maç kazan", points: 60, unlocked: false, progress: 0, maxProgress: 25, category: "zafer" },
+                        { id: 8, name: "Şampiyon", description: "100 maç kazan", points: 200, unlocked: false, progress: 0, maxProgress: 100, category: "zafer" },
+                        { id: 9, name: "AI Dostu", description: "AI ile 50 mesaj konuş", points: 40, unlocked: false, progress: 0, maxProgress: 50, category: "sosyal" },
+                        { id: 10, name: "Teknoloji Ustası", description: "EXE dosyası ekle", points: 30, unlocked: false, progress: 0, maxProgress: 1, category: "teknik" },
+                        { id: 11, name: "Tema Ustası", description: "5 farklı tema dene", points: 35, unlocked: false, progress: 0, maxProgress: 5, category: "kişiselleştirme" },
+                        { id: 12, name: "Puan Avcısı", description: "1000 puan topla", points: 100, unlocked: false, progress: 0, maxProgress: 1000, category: "puan" }
+                    ];
+                    this.save();
+                }
+            }
+
+            // Diğer metodlar aynı kalacak, sadece daha gelişmiş özellikler eklenecek
+            saveGame(game) {
+                this.games.push({
+                    ...game,
+                    id: Date.now(),
+                    addedDate: new Date().toISOString(),
+                    playtime: 0,
+                    lastPlayed: null,
+                    kills: 0,
+                    deaths: 0,
+                    wins: 0,
+                    losses: 0,
+                    sessions: 0,
+                    favorite: false
+                });
+
+                // Başarımları hemen kontrol et
+                this.checkAchievement(1, 1, 1500); // İlk oyun ekleme - 1.5 saniye gecikme
+                this.checkAchievement(2, this.games.length, 2500); // Koleksiyoncu - 2.5 saniye gecikme
+
+                this.save();
+                this.updateStats();
+            }
+
+            checkAchievement(achievementId, currentProgress, delay = 0) {
+                const achievement = this.achievements.find(a => a.id === achievementId);
+                if (achievement && !achievement.unlocked) {
+                    achievement.progress = Math.min(currentProgress, achievement.maxProgress);
+                    if (achievement.progress >= achievement.maxProgress) {
+                        // Başarımı hemen aç, gecikme sadece bildirim için
+                        achievement.unlocked = true;
+                        this.playerStats.totalPoints += achievement.points;
+                        this.updateRank();
+                        this.save();
+
+                        // Bildirimi gecikmeyle göster
+                        setTimeout(() => {
+                            this.showAchievementUnlock(achievement);
+                        }, delay);
+                    }
+                }
+            }
+
+            showAchievementUnlock(achievement) {
+                showNotification(`🏆 BAŞARIM AÇILDI: ${achievement.name} (+${achievement.points} puan)`, 'success');
+                addAIMessage(`MUHTEŞEM AGA! "${achievement.name}" başarımını açtın bilader! 🏆 ${achievement.points} puan kazandın ve "${achievement.category}" kategorisinde ilerleme kaydettın! Böyle devam et dostum! ✨🎮`);
+
+                // Gelişmiş başarım popup'ı
+                const popup = document.createElement('div');
+                popup.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[7000] bg-gradient-to-r from-yellow-400 to-orange-500 text-black p-8 rounded-3xl text-center font-bold shadow-2xl';
+                popup.style.animation = 'achievementPop 4s ease-in-out forwards';
+                popup.innerHTML = `
+                    <div class="text-6xl mb-4">🏆</div>
+                    <div class="text-2xl mb-2">BAŞARIM AÇILDI!</div>
+                    <div class="text-xl mb-2">${achievement.name}</div>
+                    <div class="text-sm mb-3">${achievement.description}</div>
+                    <div class="text-lg">+${achievement.points} PUAN</div>
+                    <div class="text-xs mt-2 opacity-75">Kategori: ${achievement.category}</div>
+                `;
+                document.body.appendChild(popup);
+                setTimeout(() => popup.remove(), 4000);
+            }
+
+            updateRank() {
+                const points = this.playerStats.totalPoints;
+                let rank = "Çaylak Oyuncu";
+
+                if (points >= 2000) rank = "Efsane Tanrı";
+                else if (points >= 1500) rank = "Usta Efsane";
+                else if (points >= 1000) rank = "Profesyonel Pro";
+                else if (points >= 750) rank = "Savaşçı Ninja";
+                else if (points >= 500) rank = "Deneyimli Oyuncu";
+                else if (points >= 250) rank = "Gelişen Oyuncu";
+                else if (points >= 100) rank = "Oyun Askeri";
+
+                this.playerStats.currentRank = rank;
+            }
+
+            updateOnlineStatus() {
+                if (this.userProfile.username) {
+                    const currentUser = {
+                        username: this.userProfile.username,
+                        email: this.userProfile.email,
+                        lastSeen: new Date().toISOString(),
+                        status: 'online',
+                        currentGame: null,
+                        profilePhoto: this.userProfile.profilePhoto || '🎮'
+                    };
+
+                    // Mevcut kullanıcıyı güncelle veya ekle
+                    const existingIndex = this.onlineUsers.findIndex(u => u.username === currentUser.username);
+                    if (existingIndex >= 0) {
+                        this.onlineUsers[existingIndex] = currentUser;
+                    } else {
+                        this.onlineUsers.push(currentUser);
+                    }
+
+                    // 5 dakikadan eski kullanıcıları offline yap
+                    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+                    this.onlineUsers = this.onlineUsers.filter(user =>
+                        new Date(user.lastSeen) > fiveMinutesAgo || user.username === this.userProfile.username
+                    );
+                }
+            }
+
+            addFriend(username) {
+                if (!this.friends.find(f => f.username === username)) {
+                    const friend = {
+                        username: username,
+                        addedDate: new Date().toISOString(),
+                        status: 'accepted'
+                    };
+                    this.friends.push(friend);
+                    this.save();
+                    return true;
+                }
+                return false;
+            }
+
+            sendFriendRequest(toUsername) {
+                const request = {
+                    id: Date.now(),
+                    from: this.userProfile.username,
+                    to: toUsername,
+                    date: new Date().toISOString(),
+                    status: 'pending'
+                };
+                this.friendRequests.push(request);
+                this.save();
+                return request;
+            }
+
+            acceptFriendRequest(requestId) {
+                const request = this.friendRequests.find(r => r.id === requestId);
+                if (request) {
+                    request.status = 'accepted';
+                    this.addFriend(request.from);
+                    this.save();
+                    return true;
+                }
+                return false;
+            }
+
+            save() {
+                localStorage.setItem('oyuncu_aga_games', JSON.stringify(this.games));
+                localStorage.setItem('oyuncu_aga_achievements', JSON.stringify(this.achievements));
+                localStorage.setItem('oyuncu_aga_player_stats', JSON.stringify(this.playerStats));
+                localStorage.setItem('oyuncu_aga_user', JSON.stringify(this.userProfile));
+                localStorage.setItem('oyuncu_aga_settings', JSON.stringify(this.settings));
+                localStorage.setItem('oyuncu_aga_friends', JSON.stringify(this.friends));
+                localStorage.setItem('oyuncu_aga_friend_requests', JSON.stringify(this.friendRequests));
+                localStorage.setItem('oyuncu_aga_online_users', JSON.stringify(this.onlineUsers));
+            }
+
+            updateStats() {
+                document.getElementById('game-count').textContent = this.games.length;
+                this.updateRank();
+            }
+        }
+
+        // Global değişkenler
+        let db = new SuperGameDatabase();
+        let particlesEnabled = true;
+        let animationsEnabled = true;
+        let currentTheme = 'default';
+
+        // Kullanıcı yönetimi
+        function checkAuth() {
+            if (!db.userProfile.email) {
+                document.getElementById('auth-modal').classList.add('active');
+            } else {
+                document.getElementById('user-welcome').textContent = `Hoş geldin, ${db.userProfile.username}!`;
+                initializeApp();
+            }
+        }
+
+        function register() {
+            const email = document.getElementById('email-input').value;
+            const password = document.getElementById('password-input').value;
+            const username = document.getElementById('username-input').value;
+
+            if (!email.includes('@gmail.com')) {
+                showNotification('Lütfen geçerli bir Gmail adresi girin!', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Şifre en az 6 karakter olmalı!', 'error');
+                return;
+            }
+
+            if (!username.trim()) {
+                showNotification('Oyuncu adı boş olamaz!', 'error');
+                return;
+            }
+
+            db.userProfile = { email, username, registeredAt: new Date().toISOString() };
+            db.save();
+
+            document.getElementById('auth-modal').classList.remove('active');
+            document.getElementById('user-welcome').textContent = `Hoş geldin, ${username}!`;
+
+            showNotification(`Kayıt başarılı! Hoş geldin ${username}!`, 'success');
+            addAIMessage(`Merhaba ${username}! OYUNCU AGA'ya hoş geldin bilader! 🎮 Sistemin hazır, başarımları açmaya başlayabilirsin! Gmail: ${email} ile kayıt oldun. Harika! ✨`);
+
+            initializeApp();
+        }
+
+        function login() {
+            const email = document.getElementById('email-input').value;
+            const password = document.getElementById('password-input').value;
+
+            if (db.userProfile.email === email) {
+                document.getElementById('auth-modal').classList.remove('active');
+                showNotification('Giriş başarılı!', 'success');
+                addAIMessage(`Tekrar hoş geldin ${db.userProfile.username}! Sistemin seni bekliyordu bilader! 🚀`);
+                initializeApp();
+            } else {
+                showNotification('Kullanıcı bulunamadı! Önce kayıt olun.', 'error');
+            }
+        }
+
+        function logout() {
+            if (confirm('Çıkış yapmak istediğinizden emin misiniz?')) {
+                showNotification('Çıkış yapılıyor...', 'info');
+                addAIMessage('Güle güle dostum! Tekrar görüşmek üzere! 👋');
+
+                setTimeout(() => {
+                    // Kullanıcı verilerini temizle ama oyun verilerini koru
+                    const tempGames = db.games;
+                    const tempAchievements = db.achievements;
+                    const tempStats = db.playerStats;
+
+                    localStorage.removeItem('oyuncu_aga_user');
+                    db.userProfile = {};
+
+                    // Oyun verilerini geri yükle
+                    db.games = tempGames;
+                    db.achievements = tempAchievements;
+                    db.playerStats = tempStats;
+                    db.save();
+
+                    location.reload();
+                }, 1500);
+            }
+        }
+
+        // Tema sistemi
+        function changeTheme(theme) {
+            currentTheme = theme;
+            document.body.className = `text-white theme-${theme}`;
+            db.settings.theme = theme;
+            db.save();
+
+            showNotification(`${theme.toUpperCase()} teması aktif edildi!`, 'success');
+            addAIMessage(`Harika seçim aga! ${theme.toUpperCase()} teması çok güzel duruyor bilader! 🎨 Oyun deneyimin daha da keyifli olacak! ✨`);
+
+            // Tema değiştirme başarımı
+            db.playerStats.themesUsed = (db.playerStats.themesUsed || 0) + 1;
+            db.checkAchievement(11, db.playerStats.themesUsed);
+        }
+
+        // Google arama - Düzeltilmiş
+        function googleSearch() {
+            const query = document.getElementById('search-input').value.trim();
+            if (query) {
+                try {
+                    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query + ' game review guide')}`;
+
+                    // Farklı yöntemler dene
+                    const link = document.createElement('a');
+                    link.href = searchUrl;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    addAIMessage(`"${query}" için Google araması açtım aga! Oyun rehberleri ve incelemeler bulabilirsin bilader! 🔍`);
+                    document.getElementById('search-input').value = '';
+                    showNotification(`${query} için Google araması açıldı!`, 'success');
+                } catch (error) {
+                    showNotification('Google araması açılamadı - Tarayıcı engelliyor', 'error');
+                    addAIMessage('Üzgünüm aga! Tarayıcı Google aramasını engelledi. Manuel olarak google.com\'a git bilader! 🔍');
+                }
+            }
+        }
+
+        // OYUNCU AGA İçi Hızlı Erişim - Dış program açmaz!
+        function openSteam() {
+            showNotification('OYUNCU AGA Steam Mağazası açılıyor! 🚂', 'success');
+            addAIMessage('OYUNCU AGA Steam Mağazası\'nı açtım aga! Kendi mağazamızda indirimli oyunlar var bilader! 🚂🎮 Dış Steam\'e gerek yok!');
+
+            // OYUNCU AGA içi Steam simülasyonu
+            setTimeout(() => {
+                addAIMessage('🚂 OYUNCU AGA STEAM MAĞAZASI: Valorant (%50 indirim), CS2 (Ücretsiz), Cyberpunk 2077 (%75 indirim) mevcut aga! Hepsini kütüphanene ekleyebilirsin bilader! 💰');
+            }, 2000);
+        }
+
+        function openEpic() {
+            showNotification('OYUNCU AGA Epic Store açılıyor! 🎮', 'success');
+            addAIMessage('OYUNCU AGA Epic Store\'u açtım aga! Kendi mağazamızda ücretsiz oyunlar var bilader! 🎮✨ Dış Epic\'e gerek yok!');
+
+            // OYUNCU AGA içi Epic simülasyonu
+            setTimeout(() => {
+                addAIMessage('🎮 OYUNCU AGA EPIC STORE: Bu hafta ücretsiz: Fortnite, Rocket League, Fall Guys! Hepsini direkt kütüphanene ekleyebilirsin aga! 🆓');
+            }, 2000);
+        }
+
+        function openTwitch() {
+            showNotification('OYUNCU AGA TV açılıyor! 📺', 'success');
+            addAIMessage('OYUNCU AGA TV\'yi açtım aga! Kendi yayın platformumuzda canlı oyun yayınları var bilader! 📺🎮 Dış Twitch\'e gerek yok!');
+
+            // OYUNCU AGA içi Twitch simülasyonu
+            setTimeout(() => {
+                addAIMessage('📺 OYUNCU AGA TV: Şu an canlı: ProGamer2024 (Valorant), NinjaWarrior (CS2), CyberHunter (Apex) yayında aga! İzlemek ister misin bilader? 🔴');
+            }, 2000);
+        }
+
+        function openYoutube() {
+            showNotification('OYUNCU AGA Gaming açılıyor! 📹', 'success');
+            addAIMessage('OYUNCU AGA Gaming\'i açtım aga! Kendi video platformumuzda oyun videoları var bilader! 📹🎮 Dış YouTube\'a gerek yok!');
+
+            // OYUNCU AGA içi YouTube simülasyonu
+            setTimeout(() => {
+                addAIMessage('📹 OYUNCU AGA GAMING: Popüler videolar: "Valorant Pro Taktikleri", "CS2 Aim Eğitimi", "Cyberpunk 2077 Gizli Yerler" mevcut aga! İzle bilader! 🎬');
+            }, 2000);
+        }
+
+        // Gelişmiş AI sistemi
+        function addAIMessage(message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'ai-message';
+            messageDiv.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">🤖</div>
+                    <div>
+                        <div class="font-bold mb-1">AI Süper Asistan</div>
+                        <div>${message}</div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            db.playerStats.aiMessages = (db.playerStats.aiMessages || 0) + 1;
+            db.checkAchievement(9, db.playerStats.aiMessages);
+            db.save();
+        }
+
+        function addUserMessage(message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'user-message';
+            messageDiv.innerHTML = `<strong>Sen:</strong> ${message}`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                addUserMessage(message);
+                input.value = '';
+                setTimeout(() => handleSuperAIResponse(message), 1000);
+            }
+        }
+
+        function quickAI(message) {
+            addUserMessage(message);
+            setTimeout(() => handleSuperAIResponse(message), 500);
+        }
+
+        function handleSuperAIResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+
+            if (lowerMessage.includes('oyun öner')) {
+                const gameCategories = {
+                    fps: ['Valorant', 'CS2', 'Apex Legends', 'Call of Duty: Warzone', 'Overwatch 2'],
+                    rpg: ['Elden Ring', 'Cyberpunk 2077', 'The Witcher 3', 'Baldur\'s Gate 3', 'Starfield'],
+                    moba: ['League of Legends', 'Dota 2', 'Heroes of the Storm'],
+                    racing: ['Forza Horizon 5', 'Gran Turismo 7', 'F1 23', 'Need for Speed'],
+                    strategy: ['Age of Empires IV', 'Civilization VI', 'StarCraft II']
+                };
+
+                const randomCategory = Object.keys(gameCategories)[Math.floor(Math.random() * Object.keys(gameCategories).length)];
+                const games = gameCategories[randomCategory];
+                const randomGame = games[Math.floor(Math.random() * games.length)];
+
+                addAIMessage(`🎮 SÜPER ÖNERİ: ${randomGame} oynaman harika olur aga! Bu ${randomCategory.toUpperCase()} kategorisinde en popüler oyunlardan biri bilader! Steam'den indirebilir, kütüphanene ekleyebilirsin. Başarımları açmaya hazır mısın? 🏆✨`);
+
+            } else if (lowerMessage.includes('başarım')) {
+                const unlockedCount = db.achievements.filter(a => a.unlocked).length;
+                const totalPoints = db.playerStats.totalPoints;
+                const currentRank = db.playerStats.currentRank || 'Çaylak Oyuncu';
+
+                addAIMessage(`🏆 BAŞARIM RAPORU: ${unlockedCount}/12 başarım açtın aga! Toplam ${totalPoints} puan biriktirdin ve "${currentRank}" rütbesindesin bilader! En yakın hedefin: ${db.achievements.find(a => !a.unlocked)?.name || 'Tüm başarımlar tamamlandı!'} 🚀 Böyle devam et dostum!`);
+
+            } else if (lowerMessage.includes('sistem durumu')) {
+                const gameCount = db.games.length;
+                const playtime = Math.round((db.playerStats.totalPlaytime || 0) / 60);
+                const kd = db.playerStats.kills && db.playerStats.deaths ? (db.playerStats.kills / db.playerStats.deaths).toFixed(2) : '0.00';
+
+                addAIMessage(`📊 SİSTEM RAPORU: ${gameCount} oyun kütüphanende, ${playtime} saat oynamışsın aga! K/D oranın ${kd}, toplam ${db.playerStats.wins || 0} zafer kazanmışsın bilader! Sistem performansı mükemmel, parçacık efektleri ${particlesEnabled ? 'aktif' : 'kapalı'} 🔥 Her şey harika duruyor dostum!`);
+
+            } else if (lowerMessage.includes('tema')) {
+                addAIMessage(`🎨 TEMA SİSTEMİ: Şu an ${currentTheme.toUpperCase()} teması aktif aga! Xbox, PlayStation, Nintendo, Steam ve Varsayılan temalar mevcut bilader! Ayarlar menüsünden değiştirebilirsin. Her tema farklı renk paleti ve efektler sunuyor dostum! 🌈✨`);
+
+            } else if (lowerMessage.includes('yardım')) {
+                addAIMessage(`❓ YARDIM MENÜSÜ: Ben senin süper akıllı AI asistanınım aga! Şunları yapabilirim bilader: 🎮 Oyun önerileri, 🏆 Başarım takibi, 📊 Sistem durumu, 🎨 Tema değiştirme, 🔍 Google arama yardımı, 🗄️ Veritabanı yönetimi! Sadece sor, her şeyi hallederim dostum! 🚀✨`);
+
+            } else {
+                const responses = [
+                    `Anladım aga! ${userMessage} konusunda yardımcı olmaya çalışayım bilader! Başka ne yapmak istiyorsun? 🤖`,
+                    `Harika soru dostum! ${userMessage} hakkında düşünüyorum... Oyun ekle, başarım aç, tema değiştir! 🎮`,
+                    `Mükemmel aga! "${userMessage}" için elimden geleni yapayım bilader! Sistem hazır, komutlarını bekliyorum! 🚀`,
+                    `Süper! ${userMessage} konusunda konuşalım dostum! Ben buradayım, her türlü yardıma hazırım aga! ✨`
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addAIMessage(randomResponse);
+            }
+        }
+
+        // Gelişmiş parçacık sistemi
+        function createAdvancedParticle() {
+            if (!particlesEnabled) return;
+
+            const particle = document.createElement('div');
+            const sizes = ['small', 'medium', 'large'];
+            const colors = ['primary', 'secondary', 'accent'];
+
+            particle.className = `particle ${sizes[Math.floor(Math.random() * sizes.length)]} ${colors[Math.floor(Math.random() * colors.length)]}`;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+
+            document.getElementById('particles-container').appendChild(particle);
+
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 10000);
+        }
+
+        function startAdvancedParticles() {
+            setInterval(createAdvancedParticle, 600);
+        }
+
+        // Ayarlar fonksiyonları
+        function showSettings() {
+            document.getElementById('settings-modal').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.remove('active');
+        }
+
+        function toggleParticles() {
+            particlesEnabled = !particlesEnabled;
+            const button = document.getElementById('particles-toggle');
+            button.textContent = particlesEnabled ? '✨ Açık' : '❌ Kapalı';
+            db.settings.particles = particlesEnabled;
+            db.save();
+            showNotification(`Parçacık efektleri ${particlesEnabled ? 'açıldı' : 'kapatıldı'}!`, 'info');
+        }
+
+        function toggleAnimations() {
+            animationsEnabled = !animationsEnabled;
+            const button = document.getElementById('animations-toggle');
+            button.textContent = animationsEnabled ? '🎬 Açık' : '❌ Kapalı';
+            db.settings.animations = animationsEnabled;
+            db.save();
+            showNotification(`Animasyonlar ${animationsEnabled ? 'açıldı' : 'kapatıldı'}!`, 'info');
+        }
+
+        function toggleAISpeech() {
+            db.settings.aiSpeech = !db.settings.aiSpeech;
+            const button = document.getElementById('ai-speech-toggle');
+            button.textContent = db.settings.aiSpeech ? '🔊 Açık' : '🔇 Kapalı';
+            db.save();
+            showNotification(`AI konuşma ${db.settings.aiSpeech ? 'açıldı' : 'kapatıldı'}!`, 'info');
+        }
+
+        // Veritabanı fonksiyonları
+        function showDatabase() {
+            document.getElementById('database-modal').classList.add('active');
+            updateDatabaseStats();
+        }
+
+        function closeDatabase() {
+            document.getElementById('database-modal').classList.remove('active');
+        }
+
+        function updateDatabaseStats() {
+            document.getElementById('db-games-count').textContent = db.games.length;
+            document.getElementById('db-achievements-count').textContent = db.achievements.filter(a => a.unlocked).length;
+            document.getElementById('db-total-points').textContent = db.playerStats.totalPoints || 0;
+            document.getElementById('db-playtime').textContent = Math.round((db.playerStats.totalPlaytime || 0) / 60) + 'h';
+        }
+
+        function exportData() {
+            const data = {
+                games: db.games,
+                achievements: db.achievements,
+                playerStats: db.playerStats,
+                userProfile: db.userProfile,
+                settings: db.settings,
+                exportDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `oyuncu_aga_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+
+            showNotification('Veriler başarıyla dışa aktarıldı!', 'success');
+            addAIMessage('Tüm verilerini güvenli bir şekilde dışa aktardım aga! Dosyayı güvenli bir yerde sakla bilader! 💾✅');
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            db.games = data.games || [];
+                            db.achievements = data.achievements || [];
+                            db.playerStats = data.playerStats || {};
+                            db.settings = data.settings || {};
+                            db.save();
+
+                            showNotification('Veriler başarıyla içe aktarıldı!', 'success');
+                            addAIMessage('Verilerini başarıyla geri yükledim aga! Tüm oyunların ve başarımların geri geldi bilader! 🔄✅');
+                            location.reload();
+                        } catch (error) {
+                            showNotification('Dosya formatı hatalı!', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        function backupData() {
+            exportData();
+            addAIMessage('Otomatik yedekleme tamamlandı aga! Verilerinin güvenliği benim önceliğim bilader! 🛡️💾');
+        }
+
+        function clearData() {
+            if (confirm('TÜM VERİLER SİLİNECEK! Emin misiniz?')) {
+                if (confirm('Bu işlem geri alınamaz! Son kez emin misiniz?')) {
+                    localStorage.clear();
+                    showNotification('Tüm veriler silindi!', 'info');
+                    location.reload();
+                }
+            }
+        }
+
+        // Oyun ekleme ve diğer temel fonksiyonlar
+        function addGame() {
+            const input = document.getElementById('gameInput');
+            const gameName = input.value.trim();
+            if (gameName) {
+                const game = {
+                    name: gameName,
+                    category: detectGameCategory(gameName),
+                    rating: Math.random() * 2 + 3
+                };
+
+                db.saveGame(game);
+                renderGames();
+                input.value = '';
+
+                showNotification(`${gameName} kütüphaneye eklendi!`, 'success');
+                addAIMessage(`Mükemmel aga! ${gameName} oyununu kütüphanene ekledim bilader! Şimdi oynayabilir, başarımları açabilirsin! 🎮✅ Kategori: ${game.category.toUpperCase()}`);
+            }
+        }
+
+        function detectGameCategory(gameName) {
+            const categories = {
+                fps: ['valorant', 'cs', 'apex', 'cod', 'overwatch', 'battlefield'],
+                moba: ['league', 'dota', 'heroes', 'lol'],
+                rpg: ['witcher', 'cyberpunk', 'elden', 'skyrim', 'baldur'],
+                racing: ['forza', 'gran turismo', 'f1', 'need for speed'],
+                strategy: ['age of empires', 'civilization', 'starcraft']
+            };
+
+            const lowerName = gameName.toLowerCase();
+            for (const [category, keywords] of Object.entries(categories)) {
+                if (keywords.some(keyword => lowerName.includes(keyword))) {
+                    return category;
+                }
+            }
+            return 'other';
+        }
+
+        // Gelişmiş dosya işleme sistemi - Çoklu dosya desteği
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            if (files && files.length > 0) {
+                Array.from(files).forEach((file, index) => {
+                    setTimeout(() => {
+                        processGameFile(file);
+                    }, index * 500); // Her dosya için 500ms gecikme
+                });
+            }
+        }
+
+        function processGameFile(file) {
+            const fileName = file.name;
+            const fileExtension = fileName.split('.').pop().toLowerCase();
+
+            if (fileExtension === 'exe' || fileExtension === 'lnk' || fileExtension === 'msi' || fileExtension === 'bat') {
+                const gameName = fileName.replace(/\.(exe|lnk|msi|bat)$/i, '');
+
+                // Dosya bilgilerini kaydet
+                const game = {
+                    name: gameName,
+                    category: detectGameCategory(gameName),
+                    rating: Math.random() * 2 + 3,
+                    isExecutable: true,
+                    filePath: file.webkitRelativePath || file.name,
+                    originalFile: file, // Orijinal dosya referansı
+                    fileSize: file.size,
+                    addedDate: new Date().toISOString(),
+                    fileType: fileExtension,
+                    lastModified: new Date(file.lastModified).toISOString()
+                };
+
+                // Dosyayı FileReader ile oku (yedek için)
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    game.fileData = e.target.result; // Base64 data yedek
+
+                    db.saveGame(game);
+                    renderGames();
+
+                    showNotification(`${gameName} ${fileExtension.toUpperCase()} dosyası eklendi! 🎮`, 'success');
+                    addAIMessage(`Mükemmel aga! ${gameName} ${fileExtension.toUpperCase()} dosyasını kütüphanene ekledim bilader! Artık direkt oyunu başlatabilirsin! 🎮💻 Dosya boyutu: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+
+                    // EXE ekleme başarımını hemen ver
+                    db.checkAchievement(10, 1, 2000); // 2 saniye gecikme
+                };
+
+                // Dosyayı oku
+                reader.readAsDataURL(file);
+
+            } else {
+                showNotification(`${fileName}: Desteklenmeyen dosya türü!`, 'error');
+                addAIMessage(`Üzgünüm aga! ${fileName} dosyası desteklenmiyor. Sadece .exe, .lnk, .msi, .bat dosyalarını ekleyebilirim bilader! 🎮📁`);
+            }
+        }
+
+        // Drag & Drop sistemi
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.style.background = 'rgba(0, 255, 255, 0.2)';
+                dropZone.style.borderColor = '#00ffff';
+            });
+
+            dropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                dropZone.style.background = '';
+                dropZone.style.borderColor = '#06b6d4';
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.style.background = '';
+                dropZone.style.borderColor = '#06b6d4';
+
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const fakeEvent = { target: { files: [files[0]] } };
+                    handleFileSelect(fakeEvent);
+                }
+            });
+        }
+
+        function renderGames() {
+            const gameList = document.getElementById('gameList');
+            gameList.innerHTML = '';
+
+            db.games.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'xbox-card';
+                gameCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="font-bold text-white text-lg">${game.name}</div>
+                        <div class="text-xs bg-gradient-to-r from-cyan-500 to-blue-500 text-black px-3 py-1 rounded-full font-bold">${game.category.toUpperCase()}</div>
+                    </div>
+                    <div class="text-sm text-gray-300 mb-4">
+                        ${game.isExecutable ? '📁 EXE Dosyası' : '🎮 Simülasyon'}
+                        ${game.playtime ? ` | ${Math.round(game.playtime / 60)}h oynandı` : ''}
+                        ${game.lastPlayed ? ` | Son: ${new Date(game.lastPlayed).toLocaleDateString('tr-TR')}` : ''}
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-yellow-400">
+                            ${'★'.repeat(Math.round(game.rating))}${'☆'.repeat(5 - Math.round(game.rating))}
+                        </div>
+                        <button onclick="playGame('${game.name}', ${game.id})" class="btn-primary">
+                            ▶ OYNA
+                        </button>
+                    </div>
+                `;
+                gameList.appendChild(gameCard);
+            });
+        }
+
+        function playGame(gameName, gameId) {
+            const game = db.games.find(g => g.id === gameId);
+
+            showNotification(`${gameName} OYUNCU AGA'da başlatılıyor! 🚀`, 'success');
+            addAIMessage(`${gameName} oyunu OYUNCU AGA sisteminde başlatılıyor aga! Hazır ol bilader! 🎮🔥 Hiçbir dış programa ihtiyaç yok!`);
+
+            // Oyun durumunu güncelle
+            if (db.userProfile.username) {
+                const userIndex = db.onlineUsers.findIndex(u => u.username === db.userProfile.username);
+                if (userIndex >= 0) {
+                    db.onlineUsers[userIndex].currentGame = gameName;
+                    db.onlineUsers[userIndex].status = 'playing';
+                }
+                db.save();
+            }
+
+            // Tüm oyunlar OYUNCU AGA içinde çalışır - Hiç dış program açılmaz!
+            addAIMessage(`${gameName} tamamen OYUNCU AGA sistemi içinde çalışacak aga! Steam, Epic Games gibi hiçbir dış programa ihtiyaç yok bilader! 🎮💻 Kendi oyun motorumuz var!`);
+
+            // Direkt simülasyon modunda başlat - Hiç dış program açma denemesi yapma
+            startInAppGameExperience(gameName, gameId);
+        }
+
+        function startInAppGameExperience(gameName, gameId) {
+            // OYUNCU AGA içinde tam oyun deneyimi
+            showNotification(`🎮 ${gameName} OYUNCU AGA Game Engine'de başlatıldı!`, 'success');
+            addAIMessage(`🚀 MÜKEMMEL AGA! ${gameName} artık OYUNCU AGA Game Engine'de çalışıyor bilader! Kendi oyun motorumuzda tam deneyim yaşayacaksın! 🎮✨`);
+
+            // Oyun süresi (gerçekçi: 5-15 dakika)
+            const gameTime = Math.random() * 600000 + 300000; // 5-15 dakika
+
+            // Oyun başlangıç efektleri
+            document.body.style.background = 'radial-gradient(ellipse at center, #001122 0%, #000000 70%)';
+            showNotification(`🎯 ${gameName} - Oyun başladı! WASD ile hareket et!`, 'success');
+
+            // Oyun sırasında gerçekçi güncellemeler
+            const gameInterval = setInterval(() => {
+                const events = [
+                    { msg: `${gameName}: Düşman görüldü! 👁️`, type: 'info' },
+                    { msg: `${gameName}: Harika atış! Headshot! 🎯`, type: 'success' },
+                    { msg: `${gameName}: Kill aldın! +100 XP 💀`, type: 'success' },
+                    { msg: `${gameName}: Öldün! Respawn... ☠️`, type: 'info' },
+                    { msg: `${gameName}: Seviye atladın! Level UP! ⬆️`, type: 'success' },
+                    { msg: `${gameName}: Yeni silah bulundu! 🔫`, type: 'success' },
+                    { msg: `${gameName}: Takım arkadaşını kurtar! 🚑`, type: 'info' },
+                    { msg: `${gameName}: Bomba kuruldu! 💣`, type: 'info' },
+                    { msg: `${gameName}: Kritik vuruş! +200 XP ⚡`, type: 'success' },
+                    { msg: `${gameName}: Mükemmel seri! Killing Spree! 🔥`, type: 'success' }
+                ];
+
+                const randomEvent = events[Math.floor(Math.random() * events.length)];
+                showNotification(randomEvent.msg, randomEvent.type);
+
+                // Bazen AI yorum yapsın
+                if (Math.random() < 0.3) {
+                    const comments = [
+                        `Harika oynuyorsun aga! Böyle devam et bilader! 🔥`,
+                        `O hareket süperdi dostum! Pro gibi oynuyorsun! 🎯`,
+                        `Muhteşem refleksler aga! Efsane oyuncu bilader! ⚡`,
+                        `Bu seri devam etsin dostum! Rakipler titriyor! 💪`,
+                        `Taktik harika aga! Strateji ustası bilader! 🧠`
+                    ];
+                    setTimeout(() => {
+                        addAIMessage(comments[Math.floor(Math.random() * comments.length)]);
+                    }, 1000);
+                }
+            }, 3000); // Her 3 saniyede bir event
+
+            // Oyun bitişi
+            setTimeout(() => {
+                clearInterval(gameInterval);
+
+                // Gerçekçi istatistikler
+                const playtime = Math.random() * 60 + 30; // 30-90 dakika
+                const kills = Math.floor(Math.random() * 35 + 15); // 15-50 kill
+                const deaths = Math.floor(Math.random() * 20 + 8); // 8-28 death
+                const assists = Math.floor(Math.random() * 15 + 5); // 5-20 assist
+                const won = Math.random() > 0.25; // %75 kazanma şansı
+                const points = won ? Math.floor(Math.random() * 75 + 50) : Math.floor(Math.random() * 30 + 15);
+                const accuracy = Math.floor(Math.random() * 40 + 60); // %60-100 accuracy
+                const headshots = Math.floor(kills * (Math.random() * 0.4 + 0.1)); // %10-50 headshot
+
+                // Oyun istatistiklerini güncelle
+                updateGameStats(gameId, playtime, kills, deaths, won, points);
+
+                // Arka planı normale döndür
+                document.body.style.background = 'radial-gradient(ellipse at center, var(--bg-primary) 0%, #000000 70%)';
+
+                // Başarımları kontrol et
+                setTimeout(() => {
+                    db.checkAchievement(3, db.playerStats.totalPlaytime, 1000);
+                    db.checkAchievement(4, db.playerStats.totalPlaytime, 1500);
+                    db.checkAchievement(5, db.playerStats.kills, 2000);
+                    db.checkAchievement(6, db.playerStats.kills, 2500);
+                    db.checkAchievement(7, db.playerStats.wins, 3000);
+                    db.checkAchievement(8, db.playerStats.wins, 3500);
+                    db.checkAchievement(12, db.playerStats.totalPoints, 4000);
+                }, 500);
+
+                db.save();
+                renderGames();
+                updatePlayerProfile();
+
+                const result = won ? 'KAZANDIN' : 'KAYBETTİN';
+                const kd = deaths > 0 ? (kills / deaths).toFixed(2) : kills.toFixed(2);
+
+                // Detaylı oyun raporu
+                showNotification(`🏆 ${gameName} - ${result}! Muhteşem oyun!`, won ? 'success' : 'info');
+                addAIMessage(`🎮 ${gameName} OYUNCU AGA RAPORU: ${result} aga! 📊 DETAYLI İSTATİSTİKLER:
+                ⚔️ ${kills} Kill / ${deaths} Death / ${assists} Assist (K/D: ${kd})
+                🎯 İsabet Oranı: %${accuracy} | Headshot: ${headshots}
+                ⏱️ Oyun Süresi: ${Math.round(playtime)} dakika
+                💎 Kazanılan Puan: ${points} XP
+                ${won ? '🏆 ZAFER! Muhteşem performans bilader!' : '💪 İyi savaştın dostum! Bir dahakine daha iyi olacak!'}
+                OYUNCU AGA Game Engine'de oynamak nasıldı aga? 🚀✨`);
+
+                // Oyun durumunu güncelle
+                if (db.userProfile.username) {
+                    const userIndex = db.onlineUsers.findIndex(u => u.username === db.userProfile.username);
+                    if (userIndex >= 0) {
+                        db.onlineUsers[userIndex].currentGame = null;
+                        db.onlineUsers[userIndex].status = 'online';
+                    }
+                    db.save();
+                }
+
+            }, gameTime);
+        }
+
+        function updateGameStats(gameId, playtime, kills, deaths, won, points) {
+            const game = db.games.find(g => g.id === gameId);
+            if (game) {
+                game.playtime = (game.playtime || 0) + playtime;
+                game.kills = (game.kills || 0) + kills;
+                game.deaths = (game.deaths || 0) + deaths;
+                game.wins = (game.wins || 0) + (won ? 1 : 0);
+                game.losses = (game.losses || 0) + (won ? 0 : 1);
+                game.sessions = (game.sessions || 0) + 1;
+                game.lastPlayed = new Date().toISOString();
+            }
+
+            // Global istatistikleri güncelle
+            db.playerStats.totalPlaytime = (db.playerStats.totalPlaytime || 0) + playtime;
+            db.playerStats.kills = (db.playerStats.kills || 0) + kills;
+            db.playerStats.deaths = (db.playerStats.deaths || 0) + deaths;
+            db.playerStats.wins = (db.playerStats.wins || 0) + (won ? 1 : 0);
+            db.playerStats.losses = (db.playerStats.losses || 0) + (won ? 0 : 1);
+            db.playerStats.totalPoints = (db.playerStats.totalPoints || 0) + points;
+            db.playerStats.gamesPlayed = (db.playerStats.gamesPlayed || 0) + 1;
+        }
+
+        function updatePlayerProfile() {
+            document.getElementById('player-rank').textContent = db.playerStats.currentRank || 'Çaylak Oyuncu';
+            document.getElementById('player-points').textContent = db.playerStats.totalPoints || 0;
+            document.getElementById('friends-count-header').textContent = db.friends.length;
+            updateAchievementProgress();
+        }
+
+        // Gelişmiş Başarım İlerleme Sistemi
+        function updateAchievementProgress() {
+            const unlockedCount = db.achievements.filter(a => a.unlocked).length;
+            const totalCount = db.achievements.length;
+            const progressPercentage = (unlockedCount / totalCount) * 100;
+            const totalPoints = db.achievements.filter(a => a.unlocked).reduce((sum, a) => sum + a.points, 0);
+
+            // İlerleme barını güncelle
+            const progressBar = document.getElementById('achievement-progress-bar');
+            const progressText = document.getElementById('achievement-progress-text');
+            const progressPercent = document.getElementById('achievement-percentage');
+            const totalPointsElement = document.getElementById('total-achievement-points');
+            const currentRankElement = document.getElementById('current-rank-display');
+
+            if (progressBar) progressBar.style.width = progressPercentage + '%';
+            if (progressText) progressText.textContent = `${unlockedCount}/${totalCount} Başarım`;
+            if (progressPercent) progressPercent.textContent = Math.round(progressPercentage) + '%';
+            if (totalPointsElement) totalPointsElement.textContent = totalPoints;
+            if (currentRankElement) currentRankElement.textContent = (db.playerStats.currentRank || 'ÇAYLAK').toUpperCase();
+
+            // Kategori istatistiklerini güncelle
+            updateCategoryStats();
+
+            // Başarım ikonlarını güncelle
+            renderAchievementIcons();
+        }
+
+        function updateCategoryStats() {
+            const categories = {
+                'başlangıç': ['başlangıç'],
+                'koleksiyon': ['koleksiyon'],
+                'zaman': ['zaman'],
+                'savaş': ['savaş'],
+                'zafer': ['zafer'],
+                'sosyal': ['sosyal'],
+                'teknik': ['teknik'],
+                'kişiselleştirme': ['kişiselleştirme'],
+                'puan': ['puan']
+            };
+
+            // Başlangıç kategorisi (İlk Adım + Koleksiyoncu)
+            const baslangicUnlocked = db.achievements.filter(a =>
+                ['başlangıç', 'koleksiyon'].includes(a.category) && a.unlocked
+            ).length;
+            const baslangicTotal = db.achievements.filter(a =>
+                ['başlangıç', 'koleksiyon'].includes(a.category)
+            ).length;
+
+            // Savaş kategorisi
+            const savasUnlocked = db.achievements.filter(a =>
+                a.category === 'savaş' && a.unlocked
+            ).length;
+            const savasTotal = db.achievements.filter(a =>
+                a.category === 'savaş'
+            ).length;
+
+            // Zafer kategorisi
+            const zaferUnlocked = db.achievements.filter(a =>
+                a.category === 'zafer' && a.unlocked
+            ).length;
+            const zaferTotal = db.achievements.filter(a =>
+                a.category === 'zafer'
+            ).length;
+
+            // Zaman kategorisi
+            const zamanUnlocked = db.achievements.filter(a =>
+                a.category === 'zaman' && a.unlocked
+            ).length;
+            const zamanTotal = db.achievements.filter(a =>
+                a.category === 'zaman'
+            ).length;
+
+            // Kategori elementlerini güncelle
+            const categoryBaslangic = document.getElementById('category-baslangic');
+            const categorySavas = document.getElementById('category-savas');
+            const categoryZafer = document.getElementById('category-zafer');
+            const categoryZaman = document.getElementById('category-zaman');
+
+            if (categoryBaslangic) categoryBaslangic.textContent = `${baslangicUnlocked}/${baslangicTotal}`;
+            if (categorySavas) categorySavas.textContent = `${savasUnlocked}/${savasTotal}`;
+            if (categoryZafer) categoryZafer.textContent = `${zaferUnlocked}/${zaferTotal}`;
+            if (categoryZaman) categoryZaman.textContent = `${zamanUnlocked}/${zamanTotal}`;
+        }
+
+        function renderAchievementIcons() {
+            const container = document.getElementById('achievement-icons');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            const achievementEmojis = {
+                'başlangıç': '🎯',
+                'koleksiyon': '📚',
+                'zaman': '⏰',
+                'savaş': '⚔️',
+                'zafer': '👑',
+                'sosyal': '💬',
+                'teknik': '🔧',
+                'kişiselleştirme': '🎨',
+                'puan': '💎'
+            };
+
+            db.achievements.forEach((achievement, index) => {
+                const iconDiv = document.createElement('div');
+                iconDiv.className = `achievement-icon ${achievement.unlocked ? 'unlocked' : 'locked'} cursor-pointer transition-all duration-300 hover:scale-110 hover:z-20`;
+
+                const isUnlocked = achievement.unlocked;
+                const progressWidth = isUnlocked ? 100 : Math.max(5, (achievement.progress / achievement.maxProgress) * 100);
+                const emoji = achievementEmojis[achievement.category] || '🏆';
+
+                iconDiv.style.cssText = `
+                    background: ${isUnlocked ?
+                        'linear-gradient(135deg, #ffd700, #ffb347)' :
+                        'linear-gradient(135deg, #4a4a4a, #2a2a2a)'};
+                    border: 3px solid ${isUnlocked ? '#ffd700' : '#666'};
+                    border-radius: 15px;
+                    padding: 12px;
+                    text-align: center;
+                    position: relative;
+                    overflow: hidden;
+                    min-height: 120px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    ${isUnlocked ? 'box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);' : 'box-shadow: 0 2px 8px rgba(0,0,0,0.3);'}
+                    z-index: ${isUnlocked ? '15' : '10'};
+                `;
+
+                iconDiv.innerHTML = `
+                    <div class="achievement-emoji text-3xl mb-2 ${isUnlocked ? 'animate-bounce' : 'grayscale opacity-50'}" style="animation-duration: 2s; animation-iteration-count: ${isUnlocked ? 'infinite' : '1'};">${emoji}</div>
+                    <div class="text-xs font-bold ${isUnlocked ? 'text-black' : 'text-gray-300'} leading-tight">${achievement.name}</div>
+                    <div class="mt-2">
+                        <div class="w-full bg-gray-600 rounded-full h-2 mb-1" style="background: ${isUnlocked ? '#333' : '#666'};">
+                            <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full transition-all duration-1000 ease-out" style="width: ${progressWidth}%; ${isUnlocked ? 'box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);' : ''}"></div>
+                        </div>
+                        <div class="text-xs ${isUnlocked ? 'text-green-800 font-bold' : 'text-gray-400'}">${achievement.progress}/${achievement.maxProgress}</div>
+                    </div>
+                    ${isUnlocked ? '<div class="absolute top-1 right-1 text-green-500 text-lg">✅</div>' : ''}
+                `;
+
+                iconDiv.onclick = () => showAchievementDetails(achievement);
+
+                // Hover efekti
+                iconDiv.onmouseenter = () => {
+                    if (isUnlocked) {
+                        iconDiv.style.transform = 'scale(1.1) rotate(2deg)';
+                        iconDiv.style.boxShadow = '0 0 30px rgba(255, 215, 0, 0.8)';
+                    } else {
+                        iconDiv.style.transform = 'scale(1.05)';
+                        iconDiv.style.boxShadow = '0 4px 15px rgba(0,0,0,0.5)';
+                    }
+                };
+
+                iconDiv.onmouseleave = () => {
+                    iconDiv.style.transform = 'scale(1)';
+                    iconDiv.style.boxShadow = isUnlocked ? '0 0 20px rgba(255, 215, 0, 0.5)' : '0 2px 8px rgba(0,0,0,0.3)';
+                };
+
+                container.appendChild(iconDiv);
+            });
+
+            // Sonraki başarım ipucu güncelle
+            const nextAchievement = db.achievements.find(a => !a.unlocked);
+            const hintElement = document.getElementById('next-achievement-hint');
+            if (hintElement && nextAchievement) {
+                hintElement.textContent = `Sonraki: ${nextAchievement.name} (${nextAchievement.progress}/${nextAchievement.maxProgress})`;
+            } else if (hintElement) {
+                hintElement.textContent = 'Tüm başarımlar tamamlandı! 🎉';
+            }
+        }
+
+        function showAchievementDetails(achievement) {
+            const statusText = achievement.unlocked ? '✅ AÇILDI' : '🔒 KİLİTLİ';
+            const progressText = achievement.unlocked ? 'Tamamlandı!' : `${achievement.progress}/${achievement.maxProgress} (${Math.round((achievement.progress/achievement.maxProgress)*100)}%)`;
+
+            addAIMessage(`🏆 BAŞARIM DETAYI: "${achievement.name}" - ${achievement.description} | Durum: ${statusText} | İlerleme: ${progressText} | Puan: ${achievement.points} | Kategori: ${achievement.category.toUpperCase()} bilader!`);
+
+            showNotification(`${achievement.name}: ${progressText}`, achievement.unlocked ? 'success' : 'info');
+        }
+
+        function clearChat() {
+            document.getElementById('chatMessages').innerHTML = `
+                <div class="ai-message">
+                    <div class="flex items-start space-x-3">
+                        <div class="text-2xl">🤖</div>
+                        <div>
+                            <div class="font-bold mb-1">AI Süper Asistan</div>
+                            <div>Chat temizlendi aga! Yeni bir başlangıç yapalım bilader! Ne yapmak istiyorsun? 🚀</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Bildirim sistemi
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+
+            if (type === 'success') notification.style.background = 'linear-gradient(45deg, #00ff00, #008000)';
+            if (type === 'error') notification.style.background = 'linear-gradient(45deg, #ff0000, #800000)';
+
+            document.getElementById('notification-container').appendChild(notification);
+
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Saat güncelleme
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleString('tr-TR', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const dateString = now.toLocaleDateString('tr-TR');
+            document.getElementById('clock').textContent = `${timeString} | ${dateString}`;
+        }
+
+        // Gelişmiş Performans Monitörü - Efektli/Efektsiz
+        let performanceEffectsEnabled = true;
+
+        function updatePerformance() {
+            const cpu = Math.random() * 100;
+            const ram = Math.random() * 100;
+            const fps = 120 + Math.random() * 24;
+
+            document.getElementById('cpu-usage').textContent = Math.round(cpu) + '%';
+            document.getElementById('ram-usage').textContent = Math.round(ram) + '%';
+            document.getElementById('fps-counter').textContent = Math.round(fps);
+
+            const cpuBar = document.getElementById('cpu-bar');
+            const ramBar = document.getElementById('ram-bar');
+            const fpsBar = document.getElementById('fps-bar');
+
+            cpuBar.style.width = cpu + '%';
+            ramBar.style.width = ram + '%';
+            fpsBar.style.width = (fps / 144 * 100) + '%';
+
+            // Performans efektleri
+            if (performanceEffectsEnabled) {
+                // CPU efektleri
+                if (cpu > 80) {
+                    cpuBar.style.background = 'linear-gradient(90deg, #ff4444, #ff0000)';
+                    cpuBar.style.boxShadow = '0 0 20px #ff0000';
+                    cpuBar.style.animation = 'performanceAlert 1s ease-in-out infinite alternate';
+                } else if (cpu > 60) {
+                    cpuBar.style.background = 'linear-gradient(90deg, #ffaa00, #ff6600)';
+                    cpuBar.style.boxShadow = '0 0 15px #ff6600';
+                    cpuBar.style.animation = 'none';
+                } else {
+                    cpuBar.style.background = 'linear-gradient(90deg, #00ff00, #008800)';
+                    cpuBar.style.boxShadow = '0 0 10px #00ff00';
+                    cpuBar.style.animation = 'none';
+                }
+
+                // RAM efektleri
+                if (ram > 85) {
+                    ramBar.style.background = 'linear-gradient(90deg, #ff4444, #cc0000)';
+                    ramBar.style.boxShadow = '0 0 20px #ff0000';
+                    ramBar.style.animation = 'performanceAlert 1.2s ease-in-out infinite alternate';
+                } else if (ram > 70) {
+                    ramBar.style.background = 'linear-gradient(90deg, #ffcc00, #ff9900)';
+                    ramBar.style.boxShadow = '0 0 15px #ff9900';
+                    ramBar.style.animation = 'none';
+                } else {
+                    ramBar.style.background = 'linear-gradient(90deg, #00ccff, #0088cc)';
+                    ramBar.style.boxShadow = '0 0 10px #00ccff';
+                    ramBar.style.animation = 'none';
+                }
+
+                // FPS efektleri
+                if (fps > 120) {
+                    fpsBar.style.background = 'linear-gradient(90deg, #00ff88, #00cc66)';
+                    fpsBar.style.boxShadow = '0 0 15px #00ff88';
+                    fpsBar.style.animation = 'fpsBoost 0.8s ease-in-out infinite alternate';
+                } else if (fps > 60) {
+                    fpsBar.style.background = 'linear-gradient(90deg, #88ff00, #66cc00)';
+                    fpsBar.style.boxShadow = '0 0 10px #88ff00';
+                    fpsBar.style.animation = 'none';
+                } else {
+                    fpsBar.style.background = 'linear-gradient(90deg, #ff8800, #cc6600)';
+                    fpsBar.style.boxShadow = '0 0 10px #ff8800';
+                    fpsBar.style.animation = 'none';
+                }
+            } else {
+                // Efektsiz mod - sadece temel renkler
+                cpuBar.style.background = '#4ade80';
+                cpuBar.style.boxShadow = 'none';
+                cpuBar.style.animation = 'none';
+
+                ramBar.style.background = '#60a5fa';
+                ramBar.style.boxShadow = 'none';
+                ramBar.style.animation = 'none';
+
+                fpsBar.style.background = '#a78bfa';
+                fpsBar.style.boxShadow = 'none';
+                fpsBar.style.animation = 'none';
+            }
+        }
+
+        function togglePerformanceEffects() {
+            performanceEffectsEnabled = !performanceEffectsEnabled;
+            const button = document.getElementById('performance-effects-toggle');
+            button.textContent = performanceEffectsEnabled ? '✨ Efektli' : '⚪ Efektsiz';
+            showNotification(`Performans efektleri ${performanceEffectsEnabled ? 'açıldı' : 'kapatıldı'}!`, 'info');
+            addAIMessage(`Performans monitörü ${performanceEffectsEnabled ? 'efektli' : 'efektsiz'} moda geçti aga! ${performanceEffectsEnabled ? 'Renkli animasyonlar aktif!' : 'Sade görünüm aktif!'} bilader! 📊`);
+        }
+
+        // Enter tuşu desteği
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (document.activeElement.id === 'chatInput') {
+                    sendMessage();
+                } else if (document.activeElement.id === 'gameInput') {
+                    addGame();
+                } else if (document.activeElement.id === 'search-input') {
+                    googleSearch();
+                } else if (document.activeElement.id === 'player-search-input') {
+                    searchPlayers();
+                }
+            }
+        });
+
+        // Arkadaş sistemi fonksiyonları
+        function showFriends() {
+            document.getElementById('friends-modal').classList.add('active');
+            updateFriendsModal();
+        }
+
+        function closeFriends() {
+            document.getElementById('friends-modal').classList.remove('active');
+        }
+
+        function showProfile() {
+            document.getElementById('profile-modal').classList.add('active');
+            document.getElementById('edit-username').value = db.userProfile.username || '';
+            document.getElementById('edit-status').value = db.userProfile.statusMessage || '';
+            document.getElementById('current-profile-photo').textContent = db.userProfile.profilePhoto || '🎮';
+        }
+
+        function closeProfile() {
+            document.getElementById('profile-modal').classList.remove('active');
+        }
+
+        function changeProfilePhoto(emoji) {
+            document.getElementById('current-profile-photo').textContent = emoji;
+        }
+
+        function saveProfile() {
+            const newUsername = document.getElementById('edit-username').value.trim();
+            const newStatus = document.getElementById('edit-status').value.trim();
+            const newPhoto = document.getElementById('current-profile-photo').textContent;
+
+            if (newUsername && newUsername !== db.userProfile.username) {
+                db.userProfile.username = newUsername;
+                document.getElementById('user-welcome').textContent = `Hoş geldin, ${newUsername}!`;
+                document.getElementById('header-username').textContent = newUsername;
+            }
+
+            db.userProfile.statusMessage = newStatus || 'Çevrimiçi';
+            db.userProfile.profilePhoto = newPhoto;
+
+            document.getElementById('header-profile-photo').textContent = newPhoto;
+            document.getElementById('header-status').textContent = newStatus || 'Çevrimiçi';
+
+            db.updateOnlineStatus();
+            db.save();
+
+            showNotification('Profil güncellendi! 👤', 'success');
+            addAIMessage(`Profil güncellendi aga! Yeni fotoğrafın ${newPhoto} çok güzel bilader! ${newStatus ? `Durum mesajın: "${newStatus}"` : ''} 📸✨`);
+
+            closeProfile();
+        }
+
+        function searchPlayers() {
+            const query = document.getElementById('player-search-input').value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('search-results');
+
+            if (!query) {
+                resultsContainer.innerHTML = '<div class="text-gray-400 text-sm">Oyuncu adı girin...</div>';
+                return;
+            }
+
+            // Simüle edilmiş oyuncu veritabanı
+            const simulatedPlayers = [
+                { username: 'ProGamer2024', profilePhoto: '🎯', status: 'online', currentGame: 'Valorant' },
+                { username: 'NinjaWarrior', profilePhoto: '⚡', status: 'online', currentGame: null },
+                { username: 'CyberHunter', profilePhoto: '🚀', status: 'playing', currentGame: 'CS2' },
+                { username: 'DragonSlayer', profilePhoto: '🔥', status: 'online', currentGame: null },
+                { username: 'ShadowMaster', profilePhoto: '🌟', status: 'playing', currentGame: 'Apex Legends' },
+                { username: 'StormBreaker', profilePhoto: '⭐', status: 'online', currentGame: null },
+                { username: 'IceQueen', profilePhoto: '💎', status: 'playing', currentGame: 'Overwatch 2' },
+                { username: 'FireKing', profilePhoto: '👑', status: 'online', currentGame: null }
+            ];
+
+            // Gerçek çevrimiçi kullanıcıları da ekle
+            const allPlayers = [...simulatedPlayers, ...db.onlineUsers.filter(u => u.username !== db.userProfile.username)];
+
+            const filteredPlayers = allPlayers.filter(player =>
+                player.username.toLowerCase().includes(query) &&
+                player.username !== db.userProfile.username
+            );
+
+            if (filteredPlayers.length === 0) {
+                resultsContainer.innerHTML = '<div class="text-gray-400 text-sm">Oyuncu bulunamadı...</div>';
+                return;
+            }
+
+            resultsContainer.innerHTML = filteredPlayers.map(player => {
+                const isAlreadyFriend = db.friends.some(f => f.username === player.username);
+                const hasPendingRequest = db.friendRequests.some(r => r.to === player.username && r.status === 'pending');
+
+                let buttonHtml = '';
+                if (isAlreadyFriend) {
+                    buttonHtml = '<span class="text-green-400 text-xs">✅ Arkadaş</span>';
+                } else if (hasPendingRequest) {
+                    buttonHtml = '<span class="text-yellow-400 text-xs">⏳ İstek Gönderildi</span>';
+                } else {
+                    buttonHtml = `<button onclick="sendFriendRequest('${player.username}')" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-xs">👥 Arkadaş Ol</button>`;
+                }
+
+                const statusColor = player.status === 'playing' ? 'text-orange-400' : 'text-green-400';
+                const statusText = player.status === 'playing' ? `🎮 ${player.currentGame}` : '🟢 Çevrimiçi';
+
+                return `
+                    <div class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">${player.profilePhoto}</div>
+                            <div>
+                                <div class="font-bold text-white">${player.username}</div>
+                                <div class="${statusColor} text-xs">${statusText}</div>
+                            </div>
+                        </div>
+                        ${buttonHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendFriendRequest(toUsername) {
+            const request = db.sendFriendRequest(toUsername);
+            showNotification(`${toUsername}'a arkadaş isteği gönderildi! 👥`, 'success');
+            addAIMessage(`${toUsername}'a arkadaş isteği gönderdim aga! Kabul ederse arkadaş olacaksınız bilader! 👥✨`);
+
+            // Simüle edilmiş otomatik kabul (demo için)
+            setTimeout(() => {
+                if (Math.random() > 0.3) { // %70 kabul şansı
+                    db.acceptFriendRequest(request.id);
+                    showNotification(`${toUsername} arkadaş isteğini kabul etti! 🎉`, 'success');
+                    addAIMessage(`HARIKA AGA! ${toUsername} arkadaş isteğini kabul etti bilader! Artık arkadaşsınız! 🎉👥`);
+                    updateFriendsModal();
+                    updatePlayerProfile();
+                }
+            }, Math.random() * 10000 + 5000); // 5-15 saniye arası
+
+            searchPlayers(); // Arama sonuçlarını güncelle
+        }
+
+        function updateFriendsModal() {
+            // Arkadaş istekleri
+            const pendingRequests = db.friendRequests.filter(r => r.to === db.userProfile.username && r.status === 'pending');
+            document.getElementById('friend-requests-count').textContent = pendingRequests.length;
+
+            const requestsList = document.getElementById('friend-requests-list');
+            if (pendingRequests.length === 0) {
+                requestsList.innerHTML = '<div class="text-gray-400 text-sm">Arkadaş isteği yok</div>';
+            } else {
+                requestsList.innerHTML = pendingRequests.map(request => `
+                    <div class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">👤</div>
+                            <div>
+                                <div class="font-bold text-white">${request.from}</div>
+                                <div class="text-xs text-gray-400">${new Date(request.date).toLocaleDateString('tr-TR')}</div>
+                            </div>
+                        </div>
+                        <div class="space-x-2">
+                            <button onclick="acceptFriendRequest(${request.id})" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-xs">✅ Kabul Et</button>
+                            <button onclick="rejectFriendRequest(${request.id})" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-xs">❌ Reddet</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Arkadaş listesi
+            document.getElementById('friends-count').textContent = db.friends.length;
+            const friendsList = document.getElementById('friends-list');
+            if (db.friends.length === 0) {
+                friendsList.innerHTML = '<div class="text-gray-400 text-sm">Henüz arkadaşın yok</div>';
+            } else {
+                friendsList.innerHTML = db.friends.map(friend => {
+                    const onlineUser = db.onlineUsers.find(u => u.username === friend.username);
+                    const isOnline = onlineUser && new Date(onlineUser.lastSeen) > new Date(Date.now() - 5 * 60 * 1000);
+                    const statusColor = isOnline ? (onlineUser.status === 'playing' ? 'text-orange-400' : 'text-green-400') : 'text-gray-400';
+                    const statusText = isOnline ? (onlineUser.status === 'playing' ? `🎮 ${onlineUser.currentGame}` : '🟢 Çevrimiçi') : '⚫ Çevrimdışı';
+
+                    return `
+                        <div class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="text-2xl">${onlineUser?.profilePhoto || '👤'}</div>
+                                <div>
+                                    <div class="font-bold text-white">${friend.username}</div>
+                                    <div class="${statusColor} text-xs">${statusText}</div>
+                                </div>
+                            </div>
+                            <div class="space-x-2">
+                                ${isOnline && onlineUser.status !== 'playing' ? `<button onclick="inviteToGame('${friend.username}')" class="bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-xs">🎮 Davet Et</button>` : ''}
+                                <button onclick="removeFriend('${friend.username}')" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-xs">🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Çevrimiçi oyuncular
+            const onlineCount = db.onlineUsers.filter(u => u.username !== db.userProfile.username).length;
+            document.getElementById('online-count').textContent = onlineCount;
+
+            const onlineList = document.getElementById('online-players-list');
+            const otherOnlineUsers = db.onlineUsers.filter(u => u.username !== db.userProfile.username);
+
+            if (otherOnlineUsers.length === 0) {
+                onlineList.innerHTML = '<div class="text-gray-400 text-sm">Başka çevrimiçi oyuncu yok</div>';
+            } else {
+                onlineList.innerHTML = otherOnlineUsers.map(user => {
+                    const isFriend = db.friends.some(f => f.username === user.username);
+                    const statusColor = user.status === 'playing' ? 'text-orange-400' : 'text-green-400';
+                    const statusText = user.status === 'playing' ? `🎮 ${user.currentGame}` : '🟢 Çevrimiçi';
+
+                    return `
+                        <div class="bg-gray-800 p-3 rounded flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="text-2xl">${user.profilePhoto}</div>
+                                <div>
+                                    <div class="font-bold text-white">${user.username} ${isFriend ? '👥' : ''}</div>
+                                    <div class="${statusColor} text-xs">${statusText}</div>
+                                </div>
+                            </div>
+                            ${!isFriend ? `<button onclick="sendFriendRequest('${user.username}')" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-xs">👥 Arkadaş Ol</button>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function acceptFriendRequest(requestId) {
+            const request = db.friendRequests.find(r => r.id === requestId);
+            if (request) {
+                db.acceptFriendRequest(requestId);
+                showNotification(`${request.from} ile arkadaş oldunuz! 🎉`, 'success');
+                addAIMessage(`Tebrikler aga! ${request.from} ile arkadaş oldunuz bilader! Artık birlikte oyun oynayabilirsiniz! 🎉👥`);
+                updateFriendsModal();
+                updatePlayerProfile();
+            }
+        }
+
+        function rejectFriendRequest(requestId) {
+            const request = db.friendRequests.find(r => r.id === requestId);
+            if (request) {
+                request.status = 'rejected';
+                db.save();
+                showNotification(`Arkadaş isteği reddedildi`, 'info');
+                updateFriendsModal();
+            }
+        }
+
+        function removeFriend(username) {
+            if (confirm(`${username} arkadaşlığını sonlandırmak istediğinizden emin misiniz?`)) {
+                db.friends = db.friends.filter(f => f.username !== username);
+                db.save();
+                showNotification(`${username} arkadaş listesinden çıkarıldı`, 'info');
+                updateFriendsModal();
+                updatePlayerProfile();
+            }
+        }
+
+        function inviteToGame(username) {
+            showNotification(`${username}'a oyun daveti gönderildi! 🎮`, 'success');
+            addAIMessage(`${username}'a oyun daveti gönderdim aga! Birlikte oynamak harika olacak bilader! 🎮👥`);
+        }
+
+        // Uygulama başlatma
+        function initializeApp() {
+            updateClock();
+            updatePerformance();
+            setInterval(updateClock, 1000);
+            setInterval(updatePerformance, 3000);
+
+            // Online durumu güncelle
+            setInterval(() => {
+                db.updateOnlineStatus();
+                db.save();
+            }, 30000); // 30 saniyede bir
+
+            renderGames();
+            db.updateStats();
+            updatePlayerProfile();
+
+            // Tema uygula
+            if (db.settings.theme) {
+                changeTheme(db.settings.theme);
+            }
+
+            // Drag & Drop sistemi başlat
+            setupDragAndDrop();
+
+            // Efektleri başlat
+            startAdvancedParticles();
+
+            // Profil bilgilerini güncelle
+            if (db.userProfile.username) {
+                document.getElementById('header-username').textContent = db.userProfile.username;
+                document.getElementById('header-profile-photo').textContent = db.userProfile.profilePhoto || '🎮';
+                document.getElementById('header-status').textContent = db.userProfile.statusMessage || 'Çevrimiçi';
+            }
+
+            // Hoş geldin mesajı
+            setTimeout(() => {
+                showNotification('OYUNCU AGA sistemine hoş geldin! 🎮', 'success');
+            }, 1000);
+        }
+
+        // Sayfa yüklendiğinde
+        window.onload = function() {
+            checkAuth();
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d43edb1768dc76',t:'MTc1NDg3ODczOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
